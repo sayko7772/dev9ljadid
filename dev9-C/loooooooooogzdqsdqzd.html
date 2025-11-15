@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Logs</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #111;
+      color: #fff;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background-color: #222;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav .logo {
+      font-weight: bold;
+      color: #0f0;
+      font-size: 20px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      margin-left: 20px;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #0f0;
+    }
+
+    /* ===== CONTENT ===== */
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px;
+    }
+    .logs-box {
+      width: 80%;
+      max-width: 800px;
+      background-color: #222;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    h2 {
+      margin-top: 0;
+      color: #0f0;
+      text-align: center;
+    }
+    textarea {
+      width: 100%;
+      height: 400px;
+      background-color: #000;
+      color: #0f0;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      resize: none;
+      font-size: 14px;
+    }
+        body { margin: 0; font-family: 'Orbitron', sans-serif; background: #111; color: white; }
+    header { background: #000; padding: 15px 20px; border-bottom: 1px solid red; display: flex; justify-content: space-between; align-items: center; }
+    header .logo { font-size: 1.5rem; color: red; font-weight: bold; }
+    header nav a { color: white; margin-left: 20px; text-decoration: none; font-weight: bold; }
+    header nav a:hover { color: orange; text-shadow: 0 0 5px red; }
+  </style>
+</head>
+<body>
+
+
+
+
+
+
+
+
+
+
+
+
+  <header>
+    <div class="logo">Dev9 Admin</div>
+    <nav>
+      <a href="dashboard.html">Admin-Panel</a>
+      <a href="#">Logs</a>
+      <a href="index.html">Quitte</a>
+    </nav>
+  </header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- CONTENT -->
+  <div class="container">
+    <div class="logs-box">
+      <h2>Visitors Logs</h2>
+      <textarea id="logs" readonly></textarea>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script>
+    const logsArea = document.getElementById("logs");
+    const API_URL = "https://6918b63221a963594870facb.mockapi.io/logs";
+
+    // جلب جميع الـ logs
+    async function loadLogs() {
+      logsArea.value = "";
+      let page = 1;
+      let hasData = true;
+
+      while (hasData) {
+        const res = await fetch(`${API_URL}?page=${page}&limit=100`);
+        const data = await res.json();
+
+        if (data.length === 0) {
+          hasData = false;
+        } else {
+          data.forEach(log => {
+            logsArea.value += `[${log.time}] User: ${log.user} | IP: ${log.ip}\n`;
+          });
+          page++;
+        }
+      }
+
+      logsArea.scrollTop = logsArea.scrollHeight;
+    }
+
+    // نعرض logs ملي تفتح الصفحة
+    loadLogs();
+
+    // نعاود نجيب logs كل 5 ثواني
+    setInterval(loadLogs, 5000);
+  </script>
+</body>
+</html>
